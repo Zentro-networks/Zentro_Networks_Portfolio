@@ -6,23 +6,24 @@ import { contact, phoneHref, social, services } from '../data/content'
 import { ScrollTop } from './ui'
 
 const links=[['/','Home'],['/about','About'],['/services','Services'],['/projects','Projects'],['/expertise','Our Expertise'],['/contact','Contact']]
+const navLinks=[['/','Home'],['/about','About'],['/services','Services'],['/products','Products'],['/projects','Projects'],['/expertise','Our Expertise'],['/contact','Contact']]
 
 function Navbar(){
   const [open,setOpen]=useState(false)
-  const cls=({isActive})=>`relative py-2 text-sm font-medium transition-colors duration-300 hover:text-teal-light ${isActive?'text-teal-light after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-teal-light':'text-mist/80'}`
+  const cls=({isActive})=>`relative py-2 text-sm font-medium whitespace-nowrap transition-colors duration-300 hover:text-teal-light ${isActive?'text-teal-light after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-teal-light':'text-mist/80'}`
   return <header className="sticky top-0 z-50 border-b hair-d bg-ink/95 backdrop-blur">
     <div className="h-1.5 bg-teal" />
     <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between">
       <Link to="/" aria-label="ZENTRO NETWORKS home" onClick={()=>setOpen(false)}><img src="/logo-dark.png" alt="ZENTRO NETWORKS" width="180" height="60" className="h-12 w-auto md:h-14"/></Link>
-      <div className="hidden items-center gap-8 lg:flex">
-        {links.map(([to,l])=><NavLink key={to} to={to} end={to==='/'} className={cls}>{l}</NavLink>)}
-        <Link to="/contact" className="btn btn-solid !py-2.5">Let's Talk</Link>
+      <div className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        {navLinks.map(([to,l])=><NavLink key={to} to={to} end={to==='/'} className={cls}>{l}</NavLink>)}
+        <Link to="/contact" className="btn btn-solid whitespace-nowrap !py-2.5">Let's Talk</Link>
       </div>
       <button className="p-2 text-mist lg:hidden" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
     </nav>
     <AnimatePresence>{open && <motion.div initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden border-t hair-d lg:hidden">
       <div className="wrap flex flex-col gap-1 py-4">
-        {links.map(([to,l])=><NavLink key={to} to={to} end={to==='/'} onClick={()=>setOpen(false)} className={({isActive})=>`border-b hair-d py-3 text-lg ${isActive?'text-teal-light':'text-mist'}`}>{l}</NavLink>)}
+        {navLinks.map(([to,l])=><NavLink key={to} to={to} end={to==='/'} onClick={()=>setOpen(false)} className={({isActive})=>`border-b hair-d py-3 text-lg ${isActive?'text-teal-light':'text-mist'}`}>{l}</NavLink>)}
         <Link to="/contact" onClick={()=>setOpen(false)} className="btn btn-solid mt-4">Let's Talk</Link>
       </div></motion.div>}</AnimatePresence>
   </header>
