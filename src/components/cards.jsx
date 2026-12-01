@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react'
 import { Icon } from './ui'
 import { projects } from '../data/content'
 
@@ -76,6 +76,65 @@ export function ProjectCarousel({dark,items=projects}){
       <div className="flex w-full gap-6 transition-transform duration-500 ease-out" style={{transform:`translateX(calc(-${index} * (100% + 24px) / ${cols}))`}}>
         {items.map(p=><div key={p.slug} className="shrink-0" style={{width:`calc((100% - ${(cols-1)*24}px) / ${cols})`}}><ProjectCard p={p} dark={dark}/></div>)}
       </div>
+    </div>
+  </div>
+}
+
+export function ScreenshotCarousel({shots,onZoom}){
+  const [index,setIndex]=useState(0)
+  const touchStart=useRef(null)
+  const total=shots.length
+
+  useEffect(()=>{ setIndex(i=>Math.min(i,Math.max(0,total-1))) },[total])
+
+  if(!total) return null
+  const prev=()=>setIndex(i=>Math.max(0,i-1))
+  const next=()=>setIndex(i=>Math.min(total-1,i+1))
+
+  const onTouchStart=e=>{
+    if(e.touches.length===1) touchStart.current={x:e.touches[0].clientX,y:e.touches[0].clientY}
+  }
+  const onTouchEnd=e=>{
+    if(!touchStart.current||e.changedTouches.length!==1) return
+    const dx=e.changedTouches[0].clientX-touchStart.current.x
+    const dy=e.changedTouches[0].clientY-touchStart.current.y
+    touchStart.current=null
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){
+      if(dx<0) next(); else prev()
+    }
+  }
+  const onKeyDown=e=>{
+    if(e.key==='ArrowRight'){ e.preventDefault(); next() }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); prev() }
+  }
+
+  const arrowCls=disabled=>`inline-flex h-9 w-9 items-center justify-center border hair-l bg-white transition duration-200 ${disabled?'cursor-not-allowed opacity-35':'hover:border-teal hover:text-teal'}`
+  const activeShot=shots[index]||shots[0]
+
+  return <div role="region" aria-roledescription="carousel" aria-label="Project screenshots carousel" onKeyDown={onKeyDown} tabIndex={0} className="outline-none">
+    <div className="relative overflow-hidden border hair-l bg-ink touch-pan-y" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="flex w-full transition-transform duration-500 ease-out" style={{transform:`translateX(-${index*100}%)`}}>
+        {shots.map((x,i)=><button key={x.src+i} type="button" onClick={()=>onZoom?.(i)} className="group relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-ink text-left" aria-label={`Enlarge screenshot: ${x.label}`}>
+          <img src={x.src} alt={x.label} loading="lazy" className="h-full w-full object-cover object-top transition duration-300 group-hover:opacity-90"/>
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 border border-white/25 bg-ink/85 px-2.5 py-1 text-xs text-mist"><ZoomIn size={14} aria-hidden="true"/> Enlarge</span>
+        </button>)}
+      </div>
+    </div>
+
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p className="text-sm font-medium text-text">{activeShot.label}</p>
+        <p className="text-xs text-muted">Screenshot {index+1} of {total}</p>
+      </div>
+      {total>1&&<div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose screenshot">
+          {shots.map((s,i)=><button key={s.src+i} type="button" role="tab" aria-selected={i===index} aria-label={`View screenshot ${i+1}: ${s.label}`} onClick={()=>setIndex(i)} className={`h-2 transition-all duration-300 ${i===index?'w-6 bg-teal':'w-2 bg-text/20 hover:bg-text/40'}`}/>)}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button type="button" onClick={prev} disabled={index===0} aria-label="Previous screenshot" className={arrowCls(index===0)}><ChevronLeft size={17}/></button>
+          <button type="button" onClick={next} disabled={index>=total-1} aria-label="Next screenshot" className={arrowCls(index>=total-1)}><ChevronRight size={17}/></button>
+        </div>
+      </div>}
     </div>
   </div>
 }

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, ChevronDown, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { PageHero, Section, Heading, Reveal, NetworkArt, CtaBand, TechLogo, usePageTitle, Icon } from '../components/ui'
-import { ServiceCell, ProjectCarousel } from '../components/cards'
+import { ServiceCell, ProjectCarousel, ScreenshotCarousel } from '../components/cards'
 import { services, values, projects, expertise, contact, phoneHref, social } from '../data/content'
 
 export function About(){
@@ -50,12 +50,12 @@ export function ProjectDetail(){
       <B t="Overview">{p.overview}</B><B t="Problem Statement">{p.problem}</B><B t="Proposed Solution">{p.solution}</B>
       <B t="Key Features"><ul className="list-disc space-y-1 pl-5">{p.features.map(f=><li key={f}>{f}</li>)}</ul></B>
       <B t="Technologies"><div className="flex flex-wrap gap-2">{p.tech.map(t=><span key={t} className="border hair-l px-3 py-1 text-sm">{t}</span>)}</div></B>
-      <B t="Screenshots"><div className="grid gap-4 sm:grid-cols-3">{p.shots.map((x,i)=><button key={x.src} onClick={()=>setZoom(i)} className="group border hair-l bg-ink text-left" aria-label={`View larger: ${x.label}`}><img src={x.src} alt={x.label} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:opacity-80"/></button>)}</div>
-        <p className="mt-3 text-xs">Showcase images of the project. Select an image to enlarge it, or open the live demo to explore the actual site.</p></B>
+      <B t="Screenshots"><ScreenshotCarousel key={p.slug} shots={p.shots} onZoom={setZoom}/>
+        <p className="mt-3 text-xs">Use the arrows, dots, or swipe to browse project screenshots. Click any image to enlarge it, or open the live demo to explore the actual site.</p></B>
       <B t="Development Status">{p.status}</B>
       <Link to="/projects" className="btn btn-line-light mt-8">Back to Projects</Link></Section>
     {zoom!==null&&<div role="dialog" aria-modal="true" aria-label={p.shots[zoom].label} onClick={()=>setZoom(null)} className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/95 p-4">
-      <button onClick={()=>setZoom(null)} className="absolute right-4 top-4 border border-white/30 px-3 py-1 text-sm text-mist hover:border-teal-light" autoFocus>Close</button>
+      <button onClick={()=>setZoom(null)} aria-label="Close" className="absolute right-4 top-4 border border-white/30 px-3 py-1 text-sm text-mist hover:border-teal-light" autoFocus>Close</button>
       <img src={p.shots[zoom].src} alt={p.shots[zoom].label} onClick={e=>e.stopPropagation()} className="max-h-[88vh] max-w-full object-contain"/></div>}
     <CtaBand/></>
 }

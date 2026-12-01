@@ -32,11 +32,11 @@ export default function Home(){
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-l hair-l">{services.map((s,i)=><ServiceCell key={s[1]} s={s} i={i}/>)}</div>
       <Link to="/services" className="btn btn-line-light mt-10">All Services</Link></Section>
 
+    <OurProductsSection />
+
     <Section dark><Heading dark title="Featured projects" intro="Sample projects and live demos that show what we build."/>
       <ProjectCarousel items={projects} dark/>
       <Link to="/projects" className="btn btn-line-dark mt-10">View All Projects</Link></Section>
-
-    <OurProductsSection />
 
     <Section><Heading title="Why choose Zentro"/>
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">{why.map(([t,d],i)=><Reveal key={t} delay={(i%3)*.06}><div className="border-t border-teal pt-5"><h3 className="text-lg font-semibold">{t}</h3><p className="mt-2 text-muted">{d}</p></div></Reveal>)}</div></Section>
