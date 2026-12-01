@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Section, Heading, Reveal, NetworkArt, TechLogo, CtaBand, usePageTitle, Icon } from '../components/ui'
-import { ServiceCell, ProjectCard } from '../components/cards'
+import { ServiceCell, ProjectCarousel } from '../components/cards'
 import { services, projects, why, tech, techSlug, disciplines } from '../data/content'
 
 export default function Home(){
@@ -32,7 +32,7 @@ export default function Home(){
       <Link to="/services" className="btn btn-line-light mt-10">All Services</Link></Section>
 
     <Section dark><Heading dark title="Featured projects" intro="Sample projects and live demos that show what we build."/>
-      <div className="grid gap-6 md:grid-cols-3">{projects.map(p=><ProjectCard key={p.slug} p={p} dark/>)}</div>
+      <ProjectCarousel items={projects} dark/>
       <Link to="/projects" className="btn btn-line-dark mt-10">View All Projects</Link></Section>
 
     <Section><Heading title="Why choose Zentro"/>

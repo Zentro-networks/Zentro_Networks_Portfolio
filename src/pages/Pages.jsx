@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, ChevronDown, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { PageHero, Section, Heading, Reveal, NetworkArt, CtaBand, TechLogo, usePageTitle, Icon } from '../components/ui'
-import { ServiceCell, ProjectCard } from '../components/cards'
+import { ServiceCell, ProjectCarousel } from '../components/cards'
 import { services, values, projects, expertise, contact, phoneHref, social } from '../data/content'
 
 export function About(){
@@ -34,7 +34,7 @@ export function Services(){
 export function Projects(){
   usePageTitle('Projects')
   return <><PageHero title="Our Projects" intro="Sample projects and live demos built to show what ZENTRO NETWORKS can deliver."/>
-    <Section><div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map(p=><ProjectCard key={p.slug} p={p}/>)}</div></Section><CtaBand/></>
+    <Section><ProjectCarousel items={projects}/></Section><CtaBand/></>
 }
 export function ProjectDetail(){
   const {slug}=useParams(); const p=projects.find(x=>x.slug===slug)
